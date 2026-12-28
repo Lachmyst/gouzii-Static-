@@ -6,11 +6,11 @@
 
 - 桌面悬停显示藏品名称，点击任意壁龛向前推进镜头，进入对应的详情入口；手机端为上二下三的展柜。
 - 详情左侧（手机底部）的「进入页面」打开独立 HTML。左右按钮或方向键切换五个藏品，返回展柜 / Escape 回到首页。
-- 顶部 Index 可以直接访问每个入口。所有新页面正文为空，预留给博客内容。
+- 顶部 Index 可以直接访问每个入口。首个入口为澳门一日游互动行程页，其余页面暂时留空。
 
 ## 页面
 
-1. Cloud Bunny → `pages/cloud-bunny.html`
+1. 澳门一日游 → `pages/cloud-bunny.html`（互动时间轴、路线选择、随身清单）
 2. Mochi Seal → `pages/mochi-seal.html`
 3. Puff Axolotl → `pages/puff-axolotl.html`
 4. Honey Bear → `pages/honey-bear.html`

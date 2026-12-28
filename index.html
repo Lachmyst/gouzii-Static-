@@ -55,7 +55,7 @@
  <div class="g" style="--i:3"><div class="openline"><span id="num" class="pageno"></span><span class="status">PAGE · AVAILABLE</span></div><a class="read" id="enter" href="pages/cloud-bunny.html">进入页面 <span aria-hidden="true">↗</span></a>
  <div class="footer"><button id="back" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>返回展柜</button><div class="arrows"><button id="prev" aria-label="上一个入口"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span class="count" id="count"></span><button id="next" aria-label="下一个入口"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div></div>
 </section>
-<section class="index" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden id="indexOverlay"><button id="closeIndex" class="index-close" aria-label="关闭目录">关闭 ×</button><div class="index-inner"><p class="eyebrow">GOUZII / COLLECTION</p><h2 id="indexTitle">The index</h2><div class="index-list"><a href="pages/cloud-bunny.html"><small>N°01</small>Cloud Bunny</a>
+<section class="index" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden id="indexOverlay"><button id="closeIndex" class="index-close" aria-label="关闭目录">关闭 ×</button><div class="index-inner"><p class="eyebrow">GOUZII / COLLECTION</p><h2 id="indexTitle">The index</h2><div class="index-list"><a href="pages/cloud-bunny.html"><small>N°01</small>澳门一日游</a>
 <a href="pages/mochi-seal.html"><small>N°02</small>Mochi Seal</a>
 <a href="pages/puff-axolotl.html"><small>N°03</small>Puff Axolotl</a>
 <a href="pages/honey-bear.html"><small>N°04</small>Honey Bear</a>
@@ -68,8 +68,8 @@
 const PLATE = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261212_185510_d09bc7e5-d285-4112-83dc-a3fbd05602c3.png&w=3504&q=85";
 const items = [
   {
-    "name": "Cloud Bunny",
-    "zh": "云朵兔",
+    "name": "澳门 一日游",
+    "zh": "澳门一日游", "lang": "zh-CN", "desc": "1 月 17 日 · 澳门旅行手账。时间轴、游览路线、随身清单与可切换的自由方案，开启一天探索。", "cta": "查看行程",
     "slug": "cloud-bunny",
     "r": [
       61,
@@ -142,7 +142,7 @@ const DESK=[],GLOW=[],LABEL=[],TILES=[],MLABEL=[],REFL=[],MOBILE_EYE=[];
 function setRect(el,r,relative=true){const b=box(r);Object.assign(el.style,{left:relative?b.x/F_W*100+'%':px(b.x),top:relative?b.y/F_H*100+'%':px(b.y),width:relative?b.w/F_W*100+'%':px(b.w),height:relative?b.h/F_H*100+'%':px(b.h)})}
 function crop(el,r,i){const b=box(r),from=crops[i]?box(grow(hi[i],22)):box([0,0,F_W,F_H]);el.style.backgroundImage='url("'+(crops[i]||PLATE)+'")';el.style.backgroundSize=from.w/b.w*100+'% '+from.h/b.h*100+'%';el.style.backgroundPosition=(from.w===b.w?50:(b.x-from.x)/(from.w-b.w)*100)+'% '+(from.h===b.h?50:(b.y-from.y)/(from.h-b.h)*100)+'%'}
 function posEye(el,r){const b=box(r),x=331/3504*F_W,y=1044/2336*F_H,w=48/3504*F_W,h=48/2336*F_H;Object.assign(el.style,{left:(x-b.x)/b.w*100+'%',top:(y-b.y)/b.h*100+'%',width:w/b.w*100+'%',height:h/b.h*100+'%',backgroundImage:derivedEye?'url("'+derivedEye+'")':'none',backgroundSize:'100% 100%',backgroundRepeat:'no-repeat'});el.hidden=!derivedEye}
-function labelFor(b,i,type){const el=document.createElement('div');el.className=type;const name=document.createElement('span');name.lang='en';name.textContent=b.name;const sub=document.createElement('div');sub.className='sub';sub.innerHTML=heart+' N°'+pad(i+1)+' · ARCHIVE';el.append(name,sub);return el}
+function labelFor(b,i,type){const el=document.createElement('div');el.className=type;const name=document.createElement('span');name.lang=b.lang||'en';name.textContent=b.name;const sub=document.createElement('div');sub.className='sub';sub.innerHTML=heart+' N°'+pad(i+1)+' · ARCHIVE';el.append(name,sub);return el}
 function hitFor(b,i,type){const el=document.createElement('button');el.type='button';el.className=type;el.dataset.idx=i;el.setAttribute('aria-label',b.name+'，第 '+(i+1)+' 个博客入口');el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')highlight(i)});el.addEventListener('pointerleave',()=>highlight(-1));el.addEventListener('focus',()=>highlight(i));el.addEventListener('blur',()=>highlight(-1));el.addEventListener('click',()=>open(i));return el}
 for(const [i,b] of items.entries()){
  const r=hi[i],g=document.createElement('div');g.className='glow';setRect(g,r);$('#glows').append(g);GLOW.push(g);
@@ -168,7 +168,7 @@ function applyCamera(i){if(i===null){camera.style.transform='translate3d(0,0,0) 
  const target=mobile?mcamera:camera;target.style.transform='translate3d('+px(tx)+','+px(ty)+',0) scale('+s+')'
 }
 function configureFocus(i,show){if(focusIndex!==i){focusIndex=i;const b=items[i],r=grow(b.r,6);setRect(focus,r);crop(focus,r,i);$('#focusIcon').textContent=b.icon;$('#focusEye').hidden=true}focus.classList.toggle('on',show)}
-function fill(i){const b=items[i],words=b.name.split(' ');$('#eyebrow').textContent='N°'+pad(i+1)+' · PRIVATE ARCHIVE';$('#panelName').replaceChildren(document.createTextNode(words.shift()+' '));const em=document.createElement('em');em.textContent=words.join(' ');$('#panelName').append(em);$('#panelDesc').textContent=b.zh+'，是这个小小展柜中的一扇门。页面暂时留白，等待新的故事。';$('#entryNo').textContent='N°'+pad(i+1);$('#num').textContent=pad(i+1)+' / '+pad(N);$('#count').textContent=pad(i+1)+' / '+pad(N);$('#enter').href=b.href;$('#announce').textContent=b.name+'，打开第 '+(i+1)+' 个页面'}
+function fill(i){const b=items[i],words=b.name.split(' ');$('#eyebrow').textContent='N°'+pad(i+1)+' · PRIVATE ARCHIVE';$('#panelName').replaceChildren(document.createTextNode(words.shift()+' '));const em=document.createElement('em');em.textContent=words.join(' ');$('#panelName').append(em);$('#panelName').lang=b.lang||'en';$('#panelDesc').textContent=b.desc||(b.zh+'，是这个小小展柜中的一扇门。页面暂时留白，等待新的故事。');$('#enter').firstChild.textContent=(b.cta||'进入页面')+' ';$('#entryNo').textContent='N°'+pad(i+1);$('#num').textContent=pad(i+1)+' / '+pad(N);$('#count').textContent=pad(i+1)+' / '+pad(N);$('#enter').href=b.href;$('#announce').textContent=b.name+'，打开第 '+(i+1)+' 个页面'}
 function cancel(){clearTimeout(waiter);nonce++;return nonce}
 function later(f,ms,t=nonce){waiter=setTimeout(()=>{if(t===nonce)f()},rm.matches?0:ms)}
 function duration(ms){body.style.setProperty('--camera-duration',ms+'ms')}
