@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Gouzii 的个人博客，以十二本立体藏书作为入口。拖动书列，打开封面，进入相应的独立页面。"><meta name="theme-color" content="#000000"><title>Gouzii · 私人书架</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath fill='%23ffd21f' d='M9 7h11v18H9z'/%3E%3Cpath fill='white' d='m20 9 3 1v14l-3 1z'/%3E%3C/svg%3E"><style>@import url("./assets/fonts/index.css");
+:root{color-scheme:dark;--paper:#fff;--dim:#909090;--line:#333;--yellow:#ffd21f;--mono:"JetBrains Mono",Consolas,monospace;--s:clamp(12px,1vw,15px);font:500 16px/1.25 "Inter Tight","Microsoft YaHei",sans-serif;color:#fff;background:#000}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{background:#000}button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{text-decoration:none}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}button:hover,a:hover{color:#fff}button:disabled{cursor:default;opacity:.34}#stage,#fallback{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}#fallback{display:none;align-items:center;justify-content:center;perspective:1000px;pointer-events:none}.no-gl #fallback{display:flex}.no-gl #stage{opacity:0}.flatbook{position:absolute;top:50%;left:50%;width:clamp(115px,17vw,240px);aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .55s,opacity .45s;pointer-events:auto;cursor:pointer;background:var(--cloth);box-shadow:-4px 4px 0 var(--cloth)}.flatbook img{width:100%;height:100%;display:block;backface-visibility:hidden}.flatbook i{position:absolute;right:100%;top:0;display:block;width:var(--depth);height:100%;background:var(--cloth);color:var(--ink);transform-origin:right;transform:rotateY(-90deg);writing-mode:vertical-rl;white-space:nowrap;padding:8px;text-align:left;font:600 .8rem "Inter Tight",sans-serif}.flatbook b{position:absolute;inset:0;background:var(--cloth);color:var(--ink);backface-visibility:hidden;transform:translateZ(calc(-1 * var(--depth))) rotateY(180deg);font:600 1rem/1.25 Georgia;padding:1rem}#top{position:fixed;z-index:5;left:clamp(14px,1.5vw,24px);right:clamp(14px,1.5vw,24px);top:clamp(13px,1.1vw,19px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}#top>*{pointer-events:auto}.bar,.switch,.tools{display:flex;align-items:center}.bar{gap:clamp(12px,1.6vw,25px);font-size:var(--s)}.wordmark{font-size:clamp(14px,1.15vw,19px);font-weight:600;letter-spacing:-.04em}.wordmark sup{font-size:.55em;vertical-align:super}.textbtn{padding:3px 0;color:var(--dim)}.badge{display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:2rem;color:#000;background:var(--yellow);font:500 10px var(--mono);letter-spacing:.07em}.badge i{width:18px;height:9px;display:inline-block;border:1.4px solid;border-radius:8px;position:relative}.badge i:after{content:"";position:absolute;top:-1px;bottom:-1px;left:7px;border-left:1px solid;transform:skewX(-20deg)}.tools{gap:8px}.switch{border-radius:8px;background:#171717;padding:3px}.switch button{padding:5px 12px;border-radius:5px;color:var(--dim);font-size:12px}.switch [aria-pressed=true]{color:white;background:#3b3b3b}.sq,.circle,.arrows button,.back{display:grid;place-items:center;background:#1c1c1c;border-radius:6px;color:#aaa}.sq{position:absolute;left:50%;transform:translateX(-50%);width:28px;height:28px;background:none;border:1px solid #383838}.circle{border-radius:50%;width:30px;height:30px}.circle svg{transition:transform .5s}.circle:hover svg{transform:rotate(180deg)}svg{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.7}#ruler{position:fixed;z-index:3;left:1.5vw;top:68%;width:calc(100vw - 30px);overflow:hidden;transform:rotate(2.6deg);transform-origin:left;display:flex;pointer-events:none}.tick{position:relative;flex:0 0 clamp(31px,3.1vw,54px);height:33px;display:grid;place-items:center;color:#515151;font:10px var(--mono);background:radial-gradient(circle,#414141 .8px,transparent 1px) left bottom / 25% 2px repeat-x}.tick.has{color:#888}.tick:after{content:"";width:1px;height:6px;background:currentColor;position:absolute;bottom:0}.tick.current{color:white}.tick.current:before{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:white;top:0}.shelf #ruler{flex-direction:column;right:15px;left:auto;top:12%;bottom:12%;transform:none;width:55px;gap:0}.shelf .tick{flex:1;height:auto;min-height:0;background:none;padding-right:8px}.shelf .tick:after{height:1px;width:6px;right:0;bottom:50%}.shelf .tick.current:before{left:0;top:50%}
+#caption{position:fixed;left:1.4vw;bottom:1.4vw;width:55%;pointer-events:none}#meta,.mono{font:400 clamp(10px,.8vw,12px) var(--mono);color:#aaa}#meta{display:flex;gap:clamp(10px,1.3vw,22px);margin:0 0 8px;align-items:center}#count{color:white}h1{font:600 clamp(30px,5.2vw,100px)/1 "Inter Tight",Arial,sans-serif;letter-spacing:-.048em;white-space:nowrap;margin:0}#desc{position:fixed;left:59%;bottom:1.5vw;width:24%;max-width:410px;margin:0;color:#979797;font-size:clamp(12px,.98vw,16px);line-height:1.32;pointer-events:none}.arrows{display:flex;position:fixed;right:1.5vw;bottom:1.25vw;gap:6px}.arrows button{width:clamp(38px,3vw,50px);aspect-ratio:1}.arrows button:hover:not(:disabled),.back:hover{background:white;color:black}.arrows svg{width:21px}#label{z-index:6;position:fixed;left:0;top:0;display:flex;align-items:flex-start;flex-direction:column;gap:4px;pointer-events:none;transition:opacity .25s;max-width:min(315px,75vw)}#label:before{content:"";position:absolute;left:-13px;top:13px;width:7px;height:7px;border-radius:50%;background:white;box-shadow:0 0 0 3px #fff5}#tag{background:white;color:black;font:700 clamp(16px,1.55vw,23px)/1.05 Caveat,Georgia,serif;padding:5px 9px;max-width:100%}#open{pointer-events:auto;background:#000;color:white;border:1px solid #ccc;font:500 clamp(9px,.74vw,11px) var(--mono);letter-spacing:.055em;text-transform:uppercase;padding:4px 8px}#open:hover{background:white;color:black}.detail-only{display:none}.detail .browse{display:none!important}.detail .detail-only{display:flex}.back{position:fixed;bottom:18px;left:20px;padding:8px 16px;border-radius:30px;color:#ddd;font-size:13px}.guide{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#777;font:10px var(--mono);letter-spacing:.08em}.overlay{position:fixed;inset:0;background:#000e;z-index:20;display:grid;place-items:center;padding:50px 15px 25px}.overlay[hidden]{display:none}.close{position:absolute;right:18px;top:17px}.list{width:min(720px,91vw);max-height:82dvh;overflow-y:auto;overscroll-behavior:contain}#indexTitle{margin:0 0 16px;color:#aaa;font:11px var(--mono);letter-spacing:.15em}.entry{width:100%;display:grid;grid-template-columns:35px 1fr minmax(65px,20%) 45px;gap:8px;align-items:baseline;text-align:left;border-bottom:1px solid var(--line);padding:12px 3px;color:#999}.entry strong{font-weight:600;font-size:clamp(17px,2vw,30px);line-height:1;letter-spacing:-.03em}.entry:hover,.entry:focus-visible{padding-left:12px;color:#fff}.entry[aria-current=true]{color:white}.entry[aria-current=true] .num{color:var(--yellow)}.about{width:min(520px,88vw);font-size:clamp(18px,2vw,26px);line-height:1.5}.about small{display:block;color:var(--yellow);margin-bottom:8px;font:11px var(--mono);letter-spacing:.12em}#loader{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:40;transition:opacity .52s;font:12px var(--mono);letter-spacing:.12em;color:#aaa}#loader.off{opacity:0;pointer-events:none}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.noscript{padding:60px 20px;position:relative;z-index:45;max-height:100vh;overflow:auto;background:#000}.noscript a{display:block;padding:4px}
+@media(max-width:820px),(orientation:portrait){#top{left:14px;right:14px}.bar{gap:14px}.bar .badge,#aboutBtn,#fullscreen{display:none}.switch button{padding:5px 9px}#caption{width:calc(100% - 28px);left:14px;bottom:58px}#meta{margin-bottom:8px;flex-wrap:wrap;gap:8px 12px}h1{font-size:min(11.2vw,46px)}#desc{display:none}.arrows{right:14px;bottom:12px}#ruler{left:12px;top:auto;bottom:150px;transform:rotate(2deg)}.tick{flex-basis:34px}.shelf #ruler{display:none}.entry{grid-template-columns:24px 1fr 36px}.entry .author{display:none}.guide{left:auto;right:16px;transform:none}.back{left:14px}.flatbook{width:36vw}.wordmark{font-size:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}</style><script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script></head><body>
+<canvas id="stage" tabindex="0" aria-label="Gouzii 立体书架。方向键选择，回车取书，再按回车或 O 打开独立页面；S 切换排列，Esc 返回。"></canvas><div id="fallback" aria-hidden="true"></div>
+<header id="top"><div class="bar"><a class="wordmark" href="index.html" aria-label="Gouzii 博客首页">GOUZII<sup>™</sup></a><button class="textbtn" id="indexBtn">目录</button><button class="textbtn" id="aboutBtn">关于</button><span class="badge"><i></i> BLOG ARCHIVE</span></div><button class="sq browse" id="fullscreen" aria-label="切换全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg></button><div class="tools"><div class="switch browse" aria-label="书架排列"><button id="wave" aria-pressed="true">Wave</button><button id="shelf" aria-pressed="false">Shelf</button></div><button id="shuffle" class="circle" aria-label="随机选一本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 6 12 10 12h4m-3-3 3 3-3 3M3 18h3c1 0 3-2 4-4m4-5c1-2 2-3 4-3h2m-3-3 3 3-3 3"/></svg></button></div></header>
+<div class="browse" aria-hidden="true" id="ruler"></div><main class="browse" id="caption"><p id="meta"><b id="count"></b><span id="author"></span><span id="catalog"></span><span>私人书架</span></p><h1 id="title" lang="en">A Field Guide to Leaving</h1></main><p id="desc" lang="en" class="browse"></p><div class="arrows browse"><button id="prev" aria-label="上一本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button id="next" aria-label="下一本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+<div id="label"><span id="tag" lang="en"></span><a id="open" href="pages/a-field-guide-to-leaving.html"></a></div><button class="detail-only back" id="back">← 返回书架</button><span class="detail-only guide">拖动旋转 · 按 O 开书 ↗</span><div class="sr" id="announce" aria-live="polite"></div>
+<div id="indexPanel" role="dialog" aria-modal="true" aria-labelledby="indexTitle" class="overlay" hidden><button class="close mono">关闭 ×</button><div class="list"><h2 id="indexTitle">GOUZII / THE INDEX</h2><div id="rows"></div></div></div>
+<div id="aboutPanel" role="dialog" aria-modal="true" aria-label="关于书架" class="overlay" hidden><button class="close mono">关闭 ×</button><div class="about"><small>COLOPHON / GOUZII</small>这是 Gouzii 的个人博客。十二本虚构的书，十二个独立的页面。书架已经摆好，正文留给以后。<p class="mono">滚动或拖动选书 · Enter 取书 · S 切换书架</p></div></div>
+<div id="loader"><span>GOUZII™ <span id="pct">0%</span></span></div><noscript><div class="noscript"><h2>Gouzii · 私人书架</h2><a href="pages/salt-year.html">Salt Year</a><a href="pages/the-quiet-engine.html">The Quiet Engine</a><a href="pages/paper-orchards.html">Paper Orchards</a><a href="pages/night-ferry-to-vasa.html">Night Ferry to Vasa</a><a href="pages/a-field-guide-to-leaving.html">A Field Guide to Leaving</a><a href="pages/the-glass-almanac.html">The Glass Almanac</a><a href="pages/low-sun-long-road.html">Low Sun, Long Road</a><a href="pages/the-cartographers-daughter.html">The Cartographer’s Daughter</a><a href="pages/static-bloom.html">Static Bloom</a><a href="pages/borrowed-weather.html">Borrowed Weather</a><a href="pages/milk-teeth.html">Milk Teeth</a><a href="pages/slow-machines.html">Slow Machines</a></div><style>#loader{display:none}</style></noscript>
+<script type="module">const books=[
+  {
+    "title": "Salt Year",
+    "author": "Ines Maravall",
+    "year": 1998,
+    "cloth": "#1E3A5F",
+    "ink": "#F4F1E8",
+    "kind": "Novel",
+    "pages": 312,
+    "d": 0.17,
+    "tag": "a slow river, a long goodbye",
+    "slug": "salt-year",
+    "desc": "A lighthouse keeper’s daughter spends one year learning the tides, and the family that keeps leaving on them.",
+    "note": "Told in twelve months and three movements, it is a book about staying put: quiet on the surface, with a strong pull underneath, and one of the gentlest endings in the archive.",
+    "href": "pages/salt-year.html"
+  },
+  {
+    "title": "The Quiet Engine",
+    "author": "Tobias Renn",
+    "year": 2001,
+    "cloth": "#D9502B",
+    "ink": "#FFF3E2",
+    "kind": "Novel",
+    "pages": 268,
+    "d": 0.15,
+    "tag": "one ship, no sound, far from home",
+    "slug": "the-quiet-engine",
+    "desc": "A survey ship loses the hum of its own engine, and its crew slowly realise how much the noise was holding them together.",
+    "note": "Retro in dress and modern in nerve, this is science fiction about silence. The first half is a ship’s log; the second is what the log left out.",
+    "href": "pages/the-quiet-engine.html"
+  },
+  {
+    "title": "Paper Orchards",
+    "author": "Lia Okonjo",
+    "year": 2003,
+    "cloth": "#2F5D3A",
+    "ink": "#F3EBD3",
+    "kind": "Poems",
+    "pages": 96,
+    "d": 0.09,
+    "tag": "forty-one poems about fruit and grief",
+    "slug": "paper-orchards",
+    "desc": "Short, exact poems that move through an orchard season by season, counting what ripens and what is left on the branch.",
+    "note": "A slim green book that people give to each other. Four sections, one for each season, and not a wasted word in any of them.",
+    "href": "pages/paper-orchards.html"
+  },
+  {
+    "title": "Night Ferry to Vasa",
+    "author": "Henrik Aulin",
+    "year": 2005,
+    "cloth": "#0E1B2E",
+    "ink": "#F2D34B",
+    "kind": "Crime novel",
+    "pages": 384,
+    "d": 0.2,
+    "tag": "nine hours, one missing passenger",
+    "slug": "night-ferry-to-vasa",
+    "desc": "A passenger vanishes between two ports, and an off-duty detective has until dawn and no jurisdiction.",
+    "note": "Fifty-two short chapters, one for every ten minutes of the crossing. It is a locked-room mystery where the room is moving and the suspects have cabins.",
+    "href": "pages/night-ferry-to-vasa.html"
+  },
+  {
+    "title": "A Field Guide to Leaving",
+    "author": "Mara Estlin",
+    "year": 2007,
+    "cloth": "#C8415B",
+    "ink": "#FFF1EC",
+    "kind": "Memoir",
+    "pages": 224,
+    "d": 0.13,
+    "tag": "seventeen houses and one suitcase",
+    "slug": "a-field-guide-to-leaving",
+    "desc": "A memoir in seventeen addresses, about what a person keeps when she keeps moving.",
+    "note": "Each chapter is a house and what was left in it. Funny when you expect it to be sad, and the other way round.",
+    "href": "pages/a-field-guide-to-leaving.html"
+  },
+  {
+    "title": "The Glass Almanac",
+    "author": "Oriel Vance",
+    "year": 2009,
+    "cloth": "#0F4C4A",
+    "ink": "#E7C873",
+    "kind": "Fantasy",
+    "pages": 512,
+    "d": 0.25,
+    "tag": "a year where every day is forecast",
+    "slug": "the-glass-almanac",
+    "desc": "In a city that can read tomorrow’s weather in glass, an apprentice finds a day the almanac refuses to show.",
+    "note": "The thickest book on the shelf and the fastest to read. Four seasons, thirty-six chapters and a map you will keep turning back to.",
+    "href": "pages/the-glass-almanac.html"
+  },
+  {
+    "title": "Low Sun, Long Road",
+    "author": "Caleb Arroyo",
+    "year": 2011,
+    "cloth": "#E0A62A",
+    "ink": "#2A1840",
+    "kind": "Novel",
+    "pages": 296,
+    "d": 0.16,
+    "tag": "two brothers, one borrowed car",
+    "slug": "low-sun-long-road",
+    "desc": "Two brothers drive their late father’s car west to return it to a man neither of them has met.",
+    "note": "A road novel that stops often and never for long. Twenty-four chapters, each named for the town where they ran out of something.",
+    "href": "pages/low-sun-long-road.html"
+  },
+  {
+    "title": "The Cartographer’s Daughter",
+    "author": "Sunniva Holt",
+    "year": 2012,
+    "cloth": "#E8E0D0",
+    "ink": "#2B2018",
+    "kind": "Historical novel",
+    "pages": 432,
+    "d": 0.22,
+    "tag": "the coast she drew did not exist",
+    "slug": "the-cartographers-daughter",
+    "desc": "In 1780 a mapmaker’s daughter finishes his last chart, and adds one harbour of her own.",
+    "note": "A patient, beautifully made historical novel about who gets to put names on things. The red thread on the cover is in the story too.",
+    "href": "pages/the-cartographers-daughter.html"
+  },
+  {
+    "title": "Static Bloom",
+    "author": "Yuki Tanabe",
+    "year": 2014,
+    "cloth": "#111111",
+    "ink": "#FF4FB0",
+    "kind": "Essays",
+    "pages": 208,
+    "d": 0.12,
+    "tag": "twelve essays on noise and flowers",
+    "slug": "static-bloom",
+    "desc": "Essays on attention: on gardens, dial tones, bad reception and what grows in the gaps.",
+    "note": "Twelve essays that begin with small annoyances and end somewhere tender. Read them out of order; the author says she wrote them that way.",
+    "href": "pages/static-bloom.html"
+  },
+  {
+    "title": "Borrowed Weather",
+    "author": "Anselm Okafor",
+    "year": 2016,
+    "cloth": "#9A8BD0",
+    "ink": "#2C1B5A",
+    "kind": "Stories",
+    "pages": 184,
+    "d": 0.11,
+    "tag": "nine stories, none of them sunny",
+    "slug": "borrowed-weather",
+    "desc": "Nine stories in which the weather belongs to someone else: a neighbour, an ex, a country left behind.",
+    "note": "Light to hold and hard to shake. The title story, about a man who rents out his balcony to a cloud, is the one everybody quotes.",
+    "href": "pages/borrowed-weather.html"
+  },
+  {
+    "title": "Milk Teeth",
+    "author": "Petra Voss",
+    "year": 2018,
+    "cloth": "#F2EFE9",
+    "ink": "#B3221D",
+    "kind": "Horror",
+    "pages": 240,
+    "d": 0.14,
+    "tag": "do not count them twice",
+    "slug": "milk-teeth",
+    "desc": "A dentist in a small town notices that the children are losing teeth they never had.",
+    "note": "Clean, white and deeply unpleasant, in the best way. Twenty-one chapters, each shorter than the last.",
+    "href": "pages/milk-teeth.html"
+  },
+  {
+    "title": "Slow Machines",
+    "author": "Dario Kessel",
+    "year": 2021,
+    "cloth": "#B8D430",
+    "ink": "#111111",
+    "kind": "Non-fiction",
+    "pages": 352,
+    "d": 0.19,
+    "tag": "how we learned to wait",
+    "slug": "slow-machines",
+    "desc": "A history of the things built to make us wait, from tide clocks to loading bars, and what waiting was for.",
+    "note": "Fifteen machines, fifteen chapters. A calm and funny argument that patience is a technology, and we are letting it rust.",
+    "href": "pages/slow-machines.html"
+  }
+];
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], pad=n=>String(n).padStart(2,'0'), clamp=(x,l,h)=>Math.max(l,Math.min(x,h)), mix=(a,b,t)=>a+(b-a)*t, ease=(speed,dt)=>reduced()?1:1-Math.exp(-speed*dt), reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let restored=history.state||{}, idx=Number.isInteger(restored.gouzii)?clamp(restored.gouzii,0,11):4,target=idx,pos=idx,shelf=!!restored.shelf,layout=+shelf,detail=false,dep=0,hinge=0,opening=false,navigateTimer=0,rotation=0,rTarget=0,vel=0,settle=0,gesture=null,modal=null,opener=null,hover=-1,loaded=0,ready=false,gl=false,models=[],didGL=false,T,renderer,scene,cam,picker,vec,tw,ts,hiddenFlat=false,small=false,last=performance.now(),intro=6,tScr=0,reducedMotion=false;
+const stage=$('#stage'),panel=$('#fallback'),flat=[],years=[],tiles=[];const url=i=>'assets/covers/'+pad(i+1)+'.webp';function save(){history.replaceState({...history.state,gouzii:idx,shelf},'')}function finish(){if(ready)return;ready=true;$('#pct').textContent='100%';$('#loader').classList.add('off');setTimeout(()=>$('#loader').hidden=true,650)}const timeout=setTimeout(finish,9000);
+for(let y=1997;y<=2022;y++){const s=document.createElement('span');s.className='tick'+(books.some(b=>b.year===y)?' has':'');s.textContent=y;$('#ruler').append(s);years.push(s)}
+for(const [i,b] of books.entries()){const row=document.createElement('button');row.className='entry';row.innerHTML='<span class="mono num">'+pad(i+1)+'</span><strong lang="en">'+b.title+'</strong><span class="mono author">'+b.author+'</span><span class="mono">'+b.year+'</span>';row.onclick=()=>{closeModal();go(i)};$('#rows').append(row);tiles.push(row);
+const el=document.createElement('div');el.className='flatbook';el.dataset.i=i;el.style.cssText='--cloth:'+b.cloth+';--ink:'+b.ink+';--depth:'+Math.round(b.d*175)+'px';el.innerHTML='<img alt="" draggable="false" src="'+url(i)+'"><i>'+b.title+'</i><b>'+b.tag+'</b>';panel.append(el);flat.push(el)}
+function fitTitle(){const h=$('#title');h.style.fontSize='';const n=parseFloat(getComputedStyle(h).fontSize),range=document.createRange();range.selectNodeContents(h);const w=range.getBoundingClientRect().width,cap=$('#caption').clientWidth;if(w>cap && cap>0)h.style.fontSize=n*cap/w+'px'}
+function titleText(str,animate){const seq=++tScr,h=$('#title');h.textContent=str;fitTitle();if(!animate||reduced())return;let n=0;function step(){if(seq!==tScr)return;n+=1.4;h.textContent=[...str].map((c,i)=>i<n||c===' '?c:"ABCDEFGHIKLMNOPRSTUVYZabcdefgiklmnoprstuvy"[Math.floor(Math.random()*42)]||c).join('');if(n<str.length)requestAnimationFrame(step);else{h.textContent=str;fitTitle()}}step()}
+function sync(animate=true){const b=books[idx];$('#count').textContent=pad(idx+1)+' / 12';$('#author').textContent=b.author;$('#catalog').textContent='GZ–'+pad(idx+1)+'0';$('#desc').textContent=b.desc;$('#prev').disabled=idx===0;$('#next').disabled=idx===11;$('#tag').textContent=detail?'Drag to rotate 360°':b.tag;$('#open').textContent=detail?'打开这一页 ↗':b.kind+' · '+b.pages+' PAGES ↗';$('#open').href=b.href;$('#open').setAttribute('aria-label',(detail?'打开页面：':'取出藏书：')+b.title);$('#announce').textContent=pad(idx+1)+' / 12，'+b.title;years.forEach((e,i)=>e.classList.toggle('current',1997+i===b.year));tiles.forEach((e,i)=>e.setAttribute('aria-current',String(i===idx)));titleText(b.title,animate);save()}
+function mode(s){if(opening)return;shelf=s;document.body.classList.toggle('shelf',s);$('#wave').setAttribute('aria-pressed',String(!s));$('#shelf').setAttribute('aria-pressed',String(s));save()}
+function inspect(){if(detail||modal||opening)return;clearTimeout(settle);target=idx;detail=true;rotation=rTarget=vel=0;document.body.classList.add('detail');sync(false);$('#open').focus({preventScroll:true})}
+function leave(){if(!detail&&!opening)return;clearTimeout(navigateTimer);opening=false;hinge=0;detail=false;vel=rTarget=0;document.body.classList.remove('detail');sync(false);stage.focus({preventScroll:true})}
+function go(n){if(opening)return;leave();clearTimeout(settle);target=clamp(Math.round(n),0,11)}
+function openPage(){if(!detail){inspect();return}if(opening)return;opening=true;vel=0;rTarget=Math.round(rotation/(2*Math.PI))*Math.PI*2+.32;save();const href=books[idx].href;navigateTimer=setTimeout(()=>location.assign(href),reduced()?0:630)}
+$('#open').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();openPage()};$('#back').onclick=leave;$('#prev').onclick=()=>go(target-1);$('#next').onclick=()=>go(target+1);$('#wave').onclick=()=>mode(false);$('#shelf').onclick=()=>mode(true);$('#shuffle').onclick=()=>go((idx+1+Math.floor(Math.random()*11))%12);
+$('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};if(!document.fullscreenEnabled)$('#fullscreen').hidden=true;
+function showModal(id){if(opening)return;opener=document.activeElement;modal=$(id);modal.hidden=false;modal.querySelector('.close').focus()}function closeModal(){if(!modal)return;modal.hidden=true;modal=null;opener?.focus?.({preventScroll:true})}
+$('#indexBtn').onclick=()=>showModal('#indexPanel');$('#aboutBtn').onclick=()=>showModal('#aboutPanel');all('.overlay').forEach(p=>{p.onclick=e=>{if(e.target===p||e.target.closest('.close'))closeModal()}});
+addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;if(modal){if(e.key==='Escape'){e.preventDefault();closeModal()}if(e.key==='Tab'){const f=[...modal.querySelectorAll('button,a[href]')],a=f[0],z=f.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}return}if(e.key==='Escape'){leave();return}if(opening)return;if(e.key.startsWith('Arrow')){e.preventDefault();const d=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;if(detail){vel=0;rTarget+=d*.5}else go(target+d)}if(e.key.toLowerCase()==='s'&&!detail)mode(!shelf);if(e.key.toLowerCase()==='o'&&detail)openPage();if(e.key==='Enter'&&[document.body,stage,document.documentElement].includes(e.target)){e.preventDefault();detail?openPage():inspect()}});
+addEventListener('wheel',e=>{if(modal||detail||opening||e.ctrlKey)return;e.preventDefault();const raw=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const delta=raw*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);target=clamp(target+delta*.0032,-.3,11.3);clearTimeout(settle);settle=setTimeout(()=>go(target),150)},{passive:false});
+function pick(e){if(gl){vec.set(e.clientX/innerWidth*2-1,1-2*e.clientY/innerHeight);picker.setFromCamera(vec,cam);const hits=picker.intersectObjects(models.map(m=>m.g),true);return hits.length?hits[0].object.userData.idx:-1}return Number(document.elementFromPoint(e.clientX,e.clientY)?.closest('.flatbook')?.dataset.i??-1)}
+for(const surface of [stage,panel]){surface.addEventListener('pointerdown',e=>{if(e.button!==0||modal||opening)return;clearTimeout(settle);gesture={id:e.pointerId,x:e.clientX,y:e.clientY,start:target,rot:rTarget,prev:e.clientX,time:performance.now(),speed:0,max:0};vel=0;surface.setPointerCapture(e.pointerId);stage.focus({preventScroll:true})});
+surface.addEventListener('pointermove',e=>{if(!gesture){if(gl&&e.pointerType==='mouse'){hover=pick(e);stage.style.cursor=hover>=0?'pointer':'grab'}return}if(e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture.max=Math.max(gesture.max,Math.hypot(dx,dy));if(detail){rTarget=gesture.rot+dx*7/innerWidth;const now=performance.now();gesture.speed=clamp((e.clientX-gesture.prev)*7000/innerWidth/Math.max(now-gesture.time,8),-9,9);gesture.prev=e.clientX;gesture.time=now}else target=clamp(gesture.start-(dx+(shelf?0:dy*.6))/(innerWidth*(shelf?.16:.22)),-.3,11.3)});
+surface.addEventListener('pointerup',e=>{if(!gesture||e.pointerId!==gesture.id)return;const p=gesture;gesture=null;if(surface.hasPointerCapture(e.pointerId))surface.releasePointerCapture(e.pointerId);if(detail){if(performance.now()-p.time<110 && p.max>=7)vel=p.speed;return}if(p.max<7){const hit=pick(e);if(hit>=0){hit===idx?inspect():go(hit);return}}go(target)});
+surface.addEventListener('pointercancel',()=>{gesture=null;if(!detail)go(target)});surface.addEventListener('pointerleave',()=>hover=-1)}
+addEventListener('pageshow',e=>{if(e.persisted){leave();gesture=null;hover=-1;stage.focus({preventScroll:true})}});
+mode(shelf);sync(false);document.body.classList.add('no-gl');
+function size(){small=matchMedia('(max-width:820px),(orientation:portrait)').matches;if(gl){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false)}fitTitle()}addEventListener('resize',size);size();
+
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tx}
+function wrap(g,s,x,y,width,line){let row='';for(const w of s.split(' ')){const n=row?row+' '+w:w;if(row&&g.measureText(n).width>width){g.fillText(row,x,y);y+=line;row=w}else row=n}if(row)g.fillText(row,x,y);return y+line}
+function make(b,i,frontTex){const g=new T.Group(),pivot=new T.Group(),d=b.d;const mat=(color,map,roughness=.9)=>new T.MeshStandardMaterial({color,map:map||null,roughness});const cloth=new T.MeshPhysicalMaterial({color:b.cloth,roughness:.62,clearcoat:.28,clearcoatRoughness:.5}),paper=mat('#e9e1cf'),print=mat('#fff',frontTex,.62);
+ const spine=canvasTex(160,1024,(c,w,h)=>{c.fillStyle=b.cloth;c.fillRect(0,0,w,h);const grad=c.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#ffffff55');grad.addColorStop(.09,'#ffffff00');grad.addColorStop(.84,'#0000');grad.addColorStop(1,'#0006');c.fillStyle=grad;c.fillRect(0,0,w,h);c.fillStyle=b.ink;c.save();c.translate(57,55);c.rotate(Math.PI/2);let fs=62;do{c.font='600 '+fs+'px "Inter Tight",sans-serif';fs-=2}while(c.measureText(b.title).width>625&&fs>23);c.fillText(b.title,0,0);c.font='500 24px "JetBrains Mono",monospace';c.fillText(b.author.toUpperCase(),0,-57);c.restore();c.fillRect(58,920,44,4);c.font='600 21px sans-serif';c.textAlign='center';c.fillText('GZ™',80,964)});
+ const back=canvasTex(600,900,(c,w,h)=>{c.fillStyle=b.cloth;c.fillRect(0,0,w,h);c.fillStyle=b.ink;c.font='600 36px "Inter Tight",sans-serif';let y=wrap(c,'“'+b.tag[0].toUpperCase()+b.tag.slice(1)+'.”',60,124,480,42);c.font='400 24px "Inter Tight",sans-serif';y=wrap(c,b.desc,60,y+28,480,32);wrap(c,b.note,60,y+25,480,32);c.font='18px "JetBrains Mono",monospace';c.fillText('GOUZII / THE ARCHIVE · '+b.year,60,795);c.fillText(b.kind.toUpperCase()+' · '+b.pages+' PAGES',60,835)});
+ const inner=canvasTex(500,750,(c,w,h)=>{c.fillStyle='#f4eedf';c.fillRect(0,0,w,h);const grad=c.createLinearGradient(0,0,78,0);grad.addColorStop(0,'#76644e70');grad.addColorStop(1,'#76644e00');c.fillStyle=grad;c.fillRect(0,0,78,h)});
+ const edge=(horizontal)=>canvasTex(horizontal?128:256,horizontal?256:128,(c,w,h)=>{c.fillStyle='#efe7d6';c.fillRect(0,0,w,h);let k=(i+1)*199;for(let s=0;s<(horizontal?h:w);s+=2){k=(k*16807)%2147483647;c.fillStyle='rgba(115,86,45,'+(.07+(k%50)/400)+')';horizontal?c.fillRect(0,s,w,1):c.fillRect(s,0,1,h)}});
+ const edgeF=mat('#fff',edge(false)),edgeT=mat('#fff',edge(true)),inside=mat('#fff',inner);function box(parent,x,y,z,materials,px,py,pz){const mesh=new T.Mesh(new T.BoxGeometry(x,y,z),materials);mesh.position.set(px,py,pz);mesh.userData.idx=i;parent.add(mesh);return mesh}pivot.position.set(-.5,0,d/2-.007);g.add(pivot);box(pivot,1,1.5,.014,[cloth,cloth,cloth,cloth,print,paper],.5,0,0);box(g,1,1.5,.014,[cloth,cloth,cloth,cloth,paper,mat('#fff',back)],0,0,-d/2+.007);box(g,.014,1.5,d,[cloth,mat('#fff',spine),cloth,cloth,cloth,cloth],-.493,0,0);box(g,.95,1.44,d-.032,[edgeF,paper,edgeT,edgeT,inside,paper],-.012,0,0);
+ scene.add(g);g.position.set(0,-8,0);return {g,pivot,drop:new T.Vector3(Math.sin(i*15)*2.4,-7-(i*23%51)/10,Math.cos(i*11)*1.8),tumble:new T.Quaternion().setFromEuler(new T.Euler(Math.sin(i+1)*2,Math.cos(i)*2,Math.sin(i*4)*1.6)),hover:0}}
+async function boot(){let local;if(location.protocol==='file:'){await new Promise((ok,no)=>{const e=document.createElement('script');e.src='assets/direct-file.js';e.onload=ok;e.onerror=no;document.head.append(e)});local=window.GOUZII_DIRECT;const blob=new Blob([Uint8Array.from(atob(local.three),c=>c.charCodeAt(0))],{type:'text/javascript'}),uri=URL.createObjectURL(blob);try{T=await import(uri)}finally{URL.revokeObjectURL(uri)}}else T=await import('three');
+ renderer=new T.WebGLRenderer({canvas:stage,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0);scene=new T.Scene();cam=new T.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);cam.position.z=10;scene.add(new T.AmbientLight(0xffffff,.62));for(const [c,n,x,y,z] of [[0xffffff,2.5,-3,5,7],[0xbfd4ff,1.5,6,2,-5],[0xffe9d0,.55,5,-3,6]]){const l=new T.DirectionalLight(c,n);l.position.set(x,y,z);scene.add(l)}picker=new T.Raycaster();vec=new T.Vector2();tw=new T.Vector3();ts=new T.Vector3();
+ const texLoader=new T.TextureLoader();texLoader.setCrossOrigin('anonymous');const txs=await Promise.all(books.map(async(b,i)=>{const tx=await texLoader.loadAsync(local?'data:image/webp;base64,'+local.covers[i]:url(i));tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());$('#pct').textContent=Math.round(++loaded/12*100)+'%';return tx}));await Promise.race([document.fonts.ready,new Promise(ok=>setTimeout(ok,1200))]);models=books.map((b,i)=>make(b,i,txs[i]));gl=true;didGL=true;document.body.classList.remove('no-gl');size();clearTimeout(timeout);finish();if(local)delete window.GOUZII_DIRECT
+}
+function lost(){gl=false;document.body.classList.add('no-gl');clearTimeout(timeout);finish();size()}stage.addEventListener('webglcontextlost',e=>{e.preventDefault();lost()});
+let Q,E,V,U,W;function glFrame(dt){if(!Q){Q=[0,1,2].map(()=>new T.Quaternion());E=new T.Euler();V=new T.Vector3();U=new T.Vector3();W=new T.Vector3()}const [qw,qs,qd]=Q;for(const [i,m] of models.entries()){const o=i-pos,a=1-Math.min(1,Math.abs(o)),n=small?.50:1,gap=Math.sign(o)*Math.min(Math.abs(o),1)*.42;m.hover=mix(m.hover,+(!detail&&hover===i),ease(10,dt));tw.set(o*1.22*n+.7-.36*a-(small?.2:0),-o*.58*n+.62+.1*a+(small?.55:0),-o*1.5*n+.7*a);ts.set((o*.3+gap)*(small?.9:1.5),.1+(small?.35:0),.9*a*1.5-1-(small?3:0));tw.lerp(ts,layout);tw.y+=m.hover*.06;qw.setFromEuler(E.set(-.2+.06*a,-.72+.2*a,-.34+.10*a,'YXZ'));qs.setFromEuler(E.set(0,Math.PI/2,0,'YXZ'));qw.slerp(qs,layout);let scale=mix(small?1.05:1.42,small?.9:1.5,layout)*(1+m.hover*.04);
+ if(i===idx){V.set(0,.06,0);tw.lerp(V,dep);qd.setFromEuler(E.set(.06,-.35+rotation,0,'YXZ'));qw.slerp(qd,dep);scale=mix(scale,20*Math.tan(Math.PI/12)*(small?.50:.60)/1.5,dep);m.pivot.rotation.y=-2.55*hinge*hinge*(3-2*hinge)}else{tw.addScaledVector(m.drop,dep);qw.slerp(m.tumble,dep*.6);m.pivot.rotation.y=0}
+ tw.y-=intro;const sm=ease(7.5,dt);m.g.position.lerp(tw,sm);m.g.quaternion.slerp(qw,sm);m.g.scale.setScalar(mix(m.g.scale.x,scale,sm))}
+ renderer.render(scene,cam);const m=models[idx];let best=-Infinity,x=0,y=0;for(const xx of [-.5,.5])for(const zz of [-books[idx].d/2,books[idx].d/2]){W.set(xx,.75,zz);m.g.localToWorld(W);W.project(cam);const sx=(W.x+1)*innerWidth/2,sy=(1-W.y)*innerHeight/2;const rank=sx-.4*sy;if(rank>best){best=rank;x=sx;y=sy}}place(x+10,y-14)}
+function place(x,y){const e=$('#label');e.style.transform='translate('+clamp(x,15,innerWidth-e.offsetWidth-10)+'px,'+clamp(y,55,innerHeight-e.offsetHeight-65)+'px)';e.style.opacity=(!ready||opening||gesture?.max>7||Math.abs(pos-Math.round(pos))>.30)?'0':'1'}
+function flatFrame(){for(const [i,e] of flat.entries()){const o=i-pos,a=Math.min(Math.abs(o),1),x=shelf?(o*(small?25:45)+Math.sign(o)*a*(small?30:55)):o*(small?82:138),y=shelf?0:o*(small?26:53);const sc=shelf?1:clamp(1-o*.12,.32,1.9);const sx=detail?(i===idx?0:Math.sin(i)*200):x,sy=detail?(i===idx?0:innerHeight*1.4):y;const ry=detail?(i===idx?rotation*180/Math.PI-12:0):shelf?88:-34;e.style.transform='translate(-50%,-50%) translate('+sx+'px,'+(sy-(detail?0:innerHeight*.09))+'px) rotateZ('+(detail||shelf?0:-14)+'deg) rotateY('+ry+'deg) scale('+(detail?1.35:sc)+')';e.style.zIndex=detail||shelf?String(100-Math.round(Math.abs(o)*5)):String(100-i);e.style.opacity=detail&&i!==idx?'0':'1'}const r=flat[idx].getBoundingClientRect();place(r.right+8,r.top-9)}
+function frame(n){const dt=Math.min(.07,(n-last)/1000);last=n;pos=mix(pos,target,ease(6.5,dt));const k=clamp(Math.round(pos),0,11);if(idx!==k){idx=k;sync()}layout=mix(layout,+shelf,ease(4.2,dt));dep=mix(dep,+detail,ease(4.5,dt));if(!gesture){rTarget+=vel*dt;vel*=Math.exp(-2.6*dt)}rotation=mix(rotation,rTarget,ease(12,dt));hinge=mix(hinge,+opening,ease(7.5,dt));intro=mix(intro,ready?0:6,ease(6,dt));if(gl)glFrame(dt);else flatFrame();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);boot().catch(e=>{console.warn('Gouzii: using the cover shelf fallback.',e.message);lost()});</script></body></html>
