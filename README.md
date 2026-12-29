@@ -14,7 +14,7 @@
 2. Mochi Seal → `pages/mochi-seal.html`
 3. Puff Axolotl → `pages/puff-axolotl.html`
 4. Honey Bear → `pages/honey-bear.html`
-5. Wool Sheep → `pages/wool-sheep.html`
+5. 个人博客 → https://gouzii.top/（外部链接）
 
 之前书架版的 12 个独立页面和素材保留在原位置，现首页不再加载它们。旧链接仍然可用。
 
